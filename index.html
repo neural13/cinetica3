@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinética do Bromo Aquoso · 25,0 °C</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN SYSTEM LABORATORIAL — UNIFICADO (NOTEBOOK 100% + CELULAR)
+       ========================================================================= */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-soft: #dce4ee;
+      --border-med: #cbd5e1;
+
+      --navy-950: #0b1220;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --text-main: #1e293b;
+      --text-muted: #5b6b82;
+      --text-light: #94a3b8;
+
+      --cobalt-600: #1d4ed8;
+      --cobalt-700: #1e40af;
+      --cobalt-50: #eff6ff;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --rose-600: #e11d48;
+      --rose-50: #fff1f2;
+      --amber-700: #b45309;
+      --amber-50: #fffbeb;
+
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+
+      --radius-sm: 6px;
+      --radius-md: 9px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.42;
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* =========================================================================
+       2. CABEÇALHO COMPACTO (1 BARRA NO DESKTOP, 2 FAIXAS NO CELULAR)
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: var(--shadow-md);
+      width: 100%;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 7px 14px;
+      min-height: 52px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-toggle-sidebar {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      height: 32px;
+      padding: 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-toggle-sidebar:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-eq {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: rgba(11, 18, 32, 0.65);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-tab {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tab.active {
+      background: var(--cobalt-600);
+      color: #ffffff;
+    }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .btn-popup {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-popup:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* =========================================================================
+       3. LAYOUT PRINCIPAL FLUIDO (DESKTOP >= 1024px | TABLET | MOBILE < 640px)
+       ========================================================================= */
+    .app-container {
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 10px 14px 20px;
+    }
+
+    .view-section {
+      display: none;
+      width: 100%;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .workspace {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .sidebar {
+      width: clamp(260px, 22.5vw, 310px);
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .sidebar.collapsed {
+      display: none;
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Tablet e Mobile (< 1024px): controles acima dos gráficos */
+    @media (max-width: 1023px) {
+      .workspace {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+      }
+      .sidebar-controls-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    /* Celular (< 640px) */
+    @media (max-width: 639px) {
+      .app-container {
+        padding: 8px 8px 18px;
+      }
+      .header-inner {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .brand-eq {
+        display: none;
+      }
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-tabs {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .nav-tab {
+        justify-content: center;
+        min-height: 38px;
+        padding: 6px 8px;
+        font-size: 0.82rem;
+      }
+      .btn-popup {
+        min-height: 38px;
+        padding: 6px 9px;
+        font-size: 0.75rem;
+      }
+      .sidebar-controls-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    /* =========================================================================
+       4. CARTÕES, INPUTS E BOTÕES
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .isolated-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .iso-btn {
+      padding: 8px 4px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-soft);
+      background: var(--bg-card);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .iso-btn:hover {
+      border-color: var(--border-med);
+      background: var(--bg-subtle);
+    }
+
+    .iso-btn .formula {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .iso-btn .role-tag {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .iso-btn.active-bro3 { border-color: var(--cobalt-600); background: var(--cobalt-50); color: var(--cobalt-600); }
+    .iso-btn.active-br   { border-color: var(--emerald-600); background: var(--emerald-50); color: var(--emerald-600); }
+    .iso-btn.active-h    { border-color: var(--rose-600); background: var(--rose-50); color: var(--rose-600); }
+
+    /* Série Rápida (5 presets) */
+    .presets-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 5px 2px;
+      border-radius: 5px;
+      border: 1px solid var(--border-med);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s ease;
+    }
+
+    .preset-chip:hover {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .conc-group {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 9px;
+      margin-bottom: 8px;
+    }
+
+    .conc-group.is-isolated { border-left: 3px solid var(--cobalt-600); background: #f6faff; }
+    .conc-group.is-isolated.iso-br { border-left-color: var(--emerald-600); background: #f2fdf8; }
+    .conc-group.is-isolated.iso-h  { border-left-color: var(--rose-600); background: #fff5f7; }
+
+    .conc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .conc-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-iso { background: var(--navy-900); color: #ffffff; }
+    .pill-ok  { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .pill-err { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+
+    .conc-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .conc-inputs input[type="range"] {
+      flex: 1;
+      min-width: 50px;
+      accent-color: var(--cobalt-600);
+      cursor: pointer;
+    }
+
+    .conc-num {
+      width: 78px;
+      padding: 4px 6px;
+      border: 1px solid var(--border-med);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-align: right;
+      background: #ffffff;
+    }
+
+    .conc-unit {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .field select,
+    .field input[type="number"] {
+      width: 100%;
+      padding: 5px 7px;
+      border: 1px solid var(--border-med);
+      border-radius: 5px;
+      font-size: 0.8rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .alert-box {
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .alert-danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); }
+    .alert-warn   { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+    .alert-info   { background: var(--cobalt-50); border: 1px solid #bfdbfe; color: var(--cobalt-700); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--cobalt-600);
+      color: #ffffff;
+      width: 100%;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--cobalt-700); }
+    .btn-primary:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+
+    .btn-success { background: var(--emerald-600); color: #ffffff; }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+
+    .btn-outline { background: #ffffff; color: var(--text-main); border: 1px solid var(--border-med); }
+    .btn-outline:hover { background: var(--bg-subtle); border-color: #94a3b8; }
+
+    .btn-danger-outline { background: #ffffff; color: var(--danger-text); border: 1px solid var(--danger-border); }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+
+    .btn-sm { padding: 5px 9px; font-size: 0.74rem; border-radius: 5px; }
+
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid var(--border-med);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 100%;
+    }
+
+    .btn-group button {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border-soft);
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-group button:last-child { border-right: none; }
+    .btn-group button.active { background: var(--navy-900); color: #ffffff; }
+
+    /* Mobile touch targets e prevenção de zoom iOS */
+    @media (max-width: 639px) {
+      .conc-num, .field select, .field input[type="number"], .range-item-inputs input[type="number"] {
+        font-size: 16px !important;
+      }
+      .btn { min-height: 40px; }
+      .btn-sm { min-height: 34px; }
+      .iso-btn { min-height: 44px; }
+      .preset-chip { min-height: 34px; font-size: 0.7rem; }
+      .btn-group button { min-height: 34px; padding: 5px 8px; }
+    }
+
+    /* =========================================================================
+       5. GRÁFICO PRINCIPAL + PAINEL DE REGRESSÃO
+       ========================================================================= */
+    .main-chart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (min-width: 1480px) {
+      .main-chart-layout {
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      }
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .canvas-main {
+      height: 300px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .canvas-mini {
+      height: 185px;
+    }
+
+    .canvas-analysis {
+      height: 340px;
+    }
+
+    @media (max-width: 639px) {
+      .canvas-main { height: 260px; }
+      .canvas-mini { height: 180px; }
+      .canvas-analysis { height: 300px; }
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      box-shadow: var(--shadow-md);
+      display: none;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .quick-range-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-range-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .range-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    @media (max-width: 560px) {
+      .range-controls { grid-template-columns: 1fr; }
+    }
+
+    .range-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .range-item-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .range-item-inputs input[type="range"] {
+      flex: 1;
+      accent-color: var(--cobalt-600);
+      min-width: 50px;
+    }
+
+    .range-item-inputs input[type="number"] {
+      width: 74px;
+      padding: 3px 6px;
+      border: 1px solid var(--border-med);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-align: right;
+    }
+
+    .ols-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .metric-box.highlight {
+      background: var(--emerald-50);
+      border-color: #a7f3d0;
+    }
+
+    .metric-label { font-size: 0.69rem; color: var(--text-muted); font-weight: 600; }
+    .metric-value { font-size: 0.9rem; font-weight: 700; font-family: var(--font-mono); color: var(--navy-900); margin-top: 2px; word-break: break-word; }
+    .metric-sub   { font-size: 0.69rem; color: var(--text-muted); margin-top: 2px; }
+
+    .cuvette-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .cuvette-glass {
+      width: 28px;
+      height: 38px;
+      border: 2px solid #94a3b8;
+      border-top: none;
+      border-radius: 0 0 5px 5px;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .cuvette-liquid {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 82%;
+      transition: background-color 0.3s ease;
+    }
+
+    .cuvette-info { font-size: 0.74rem; color: var(--text-muted); }
+    .cuvette-info strong { color: var(--navy-900); display: block; font-size: 0.78rem; }
+
+    /* =========================================================================
+       6. GRADE DAS 4 CURVAS INDIVIDUAIS
+       ========================================================================= */
+    .curves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 639px) {
+      .curves-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-card {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--cobalt-600);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.1);
+    }
+
+    .mini-card.selected-curve {
+      border-color: var(--navy-900);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px var(--navy-900);
+    }
+
+    .mini-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .species-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       7. TABELAS E ANÁLISE DE ORDEM
+       ========================================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 7px 9px;
+      text-align: left;
+      border-bottom: 1px solid #eef2f7;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td.mono { font-family: var(--font-mono); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .subtab {
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-med);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subtab.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    /* 2 gráficos lado a lado no desktop, 1 coluna no celular */
+    .analysis-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .analysis-charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .rate-law-banner {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .rate-law-eq {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 18px 12px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toast {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 9px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      max-width: 340px;
+    }
+    .toast.success { border-left: 4px solid #10b981; }
+    .toast.warn    { border-left: 4px solid #f59e0b; }
+    .toast.error   { border-left: 4px solid #ef4444; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       CABEÇALHO RESPONSIVO
+       ======================================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="btn-toggle-sidebar" class="btn-toggle-sidebar" onclick="toggleSidebar()" title="Recolher/Expandir painel de parâmetros">
+          <span id="sidebar-arrow">◀</span> Controles
+        </button>
+        <div class="brand-title-wrap">
+          <span class="brand-title">Cinética do Bromo Aquoso · 25,0 °C</span>
+          <span class="brand-eq">BrO₃⁻ + 5 Br⁻ + 6 H⁺ → 3 Br₂ + 3 H₂O</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="nav-tabs" role="tablist">
+          <button id="nav-sim" class="nav-tab active" onclick="switchView('sim')">Simulador</button>
+          <button id="nav-analysis" class="nav-tab" onclick="switchView('analysis')">
+            Análise de Ordem <span id="saved-count-badge" class="badge-count">0</span>
+          </button>
+        </div>
+        <button class="btn-popup" onclick="openAnalysisPopup()" title="Abrir Análise de Ordem em outra janela sincronizada">
+          ↗ Nova Janela
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- =====================================================================
+         ABA 1: SIMULADOR
+         ===================================================================== -->
+    <section id="view-sim" class="view-section active">
+      <div class="workspace">
+
+        <!-- PAINEL LATERAL / ACORDEÃO DE PARÂMETROS -->
+        <aside id="sidebar" class="sidebar card">
+          <div class="card-header" style="margin-bottom:8px; padding-bottom:6px;">
+            <div>
+              <h2 class="card-title">Método do Isolamento</h2>
+              <p class="card-subtitle">T = 25,0 °C • Regra rígida ≥ 50×</p>
+            </div>
+          </div>
+
+          <div class="sidebar-controls-grid">
+            <div>
+              <span class="section-label">1. Reagente Isolado (déficit ≥ 50×)</span>
+              <div class="isolated-selector">
+                <button id="iso-bro3" class="iso-btn active-bro3" onclick="selectIsolated('BrO3')">
+                  <span class="formula">BrO₃⁻</span>
+                  <span class="role-tag">Bromato</span>
+                </button>
+                <button id="iso-br" class="iso-btn" onclick="selectIsolated('Br')">
+                  <span class="formula">Br⁻</span>
+                  <span class="role-tag">Brometo</span>
+                </button>
+                <button id="iso-h" class="iso-btn" onclick="selectIsolated('H')">
+                  <span class="formula">H⁺</span>
+                  <span class="role-tag">Ácido</span>
+                </button>
+              </div>
+
+              <span class="section-label">Série Rápida (5 concentrações válidas)</span>
+              <div id="presets-row" class="presets-row"></div>
+            </div>
+
+            <div>
+              <span class="section-label">2. Concentrações Iniciais (mol/L)</span>
+
+              <div id="group-BrO3" class="conc-group is-isolated">
+                <div class="conc-top">
+                  <span class="conc-label" style="color:var(--cobalt-600);">[BrO₃⁻]₀</span>
+                  <span id="badge-BrO3" class="pill pill-iso">Isolado</span>
+                </div>
+                <div class="conc-inputs">
+                  <input id="slider-BrO3" type="range" min="0.0005" max="0.02" step="0.0001" value="0.0020" oninput="syncConc('BrO3', this.value)">
+                  <input id="input-BrO3" class="conc-num" type="number" min="0.0001" max="1.0" step="0.0001" value="0.0020" oninput="syncConc('BrO3', this.value)">
+                  <span class="conc-unit">M</span>
+                </div>
+              </div>
+
+              <div id="group-Br" class="conc-group">
+                <div class="conc-top">
+                  <span class="conc-label" style="color:var(--emerald-600);">[Br⁻]₀</span>
+                  <span id="badge-Br" class="pill pill-ok">100,0× ✓</span>
+                </div>
+                <div class="conc-inputs">
+                  <input id="slider-Br" type="range" min="0.05" max="1.0" step="0.01" value="0.200" oninput="syncConc('Br', this.value)">
+                  <input id="input-Br" class="conc-num" type="number" min="0.0001" max="1.0" step="0.001" value="0.200" oninput="syncConc('Br', this.value)">
+                  <span class="conc-unit">M</span>
+                </div>
+              </div>
+
+              <div id="group-H" class="conc-group">
+                <div class="conc-top">
+                  <span class="conc-label" style="color:var(--rose-600);">[H⁺]₀</span>
+                  <span id="badge-H" class="pill pill-ok">100,0× ✓</span>
+                </div>
+                <div class="conc-inputs">
+                  <input id="slider-H" type="range" min="0.05" max="1.0" step="0.01" value="0.200" oninput="syncConc('H', this.value)">
+                  <input id="input-H" class="conc-num" type="number" min="0.0001" max="1.0" step="0.001" value="0.200" oninput="syncConc('H', this.value)">
+                  <span class="conc-unit">M</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div id="constraint-alert" class="alert-box alert-danger hidden">
+                <div>
+                  <strong>Isolamento Violado (&lt; 50×)</strong><br>
+                  <span id="constraint-msg"></span>
+                </div>
+                <button class="btn btn-sm btn-danger-outline" onclick="fixTo50x()">
+                  Ajustar para ≥ 50× automaticamente
+                </button>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="tmax-mode">Tempo total (t_max)</label>
+                  <select id="tmax-mode" onchange="onTmaxModeChange()">
+                    <option value="auto" selected>Automático (3,8·τ₀)</option>
+                    <option value="manual">Manual (s)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="noise-level">Ruído exp.</label>
+                  <select id="noise-level">
+                    <option value="0" selected>0% (Ideal)</option>
+                    <option value="0.005">0,5%</option>
+                    <option value="0.015">1,5%</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="manual-tmax-wrap" class="field hidden" style="margin-bottom:10px;">
+                <label for="input-manual-tmax">Tempo total manual (segundos)</label>
+                <input id="input-manual-tmax" type="number" min="0.5" max="1000000" step="1" value="100">
+              </div>
+
+              <button id="btn-run" class="btn btn-primary" onclick="runSimulation()">
+                ▶ Simular Reação
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL DOS GRÁFICOS -->
+        <div class="main-area">
+
+          <!-- CARD 1: GRÁFICO PRINCIPAL INTERATIVO + REGRESSÃO OLS -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Seleção da Região Linear Inicial</h2>
+                <p class="card-subtitle">Arraste sobre o gráfico (mouse ou toque) ou use os sliders para definir [t₁, t₂].</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <div class="btn-group" id="inspect-species-group">
+                  <button id="insp-BrO3" class="active" onclick="setInspectedSpecies('BrO3')">BrO₃⁻</button>
+                  <button id="insp-Br" onclick="setInspectedSpecies('Br')">Br⁻</button>
+                  <button id="insp-H" onclick="setInspectedSpecies('H')">H⁺</button>
+                  <button id="insp-Br2" onclick="setInspectedSpecies('Br2')">Br₂</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="main-chart-layout">
+              <div>
+                <div class="canvas-wrap canvas-main" id="main-chart-wrap">
+                  <canvas id="main-chart"></canvas>
+                  <div id="main-tooltip" class="chart-tooltip"></div>
+                </div>
+
+                <!-- Atalhos rápidos + Zoom -->
+                <div class="quick-range-bar">
+                  <div class="quick-range-btns">
+                    <button class="btn btn-sm btn-outline" onclick="applyQuickWindow(0, 0.05)">0–5%</button>
+                    <button class="btn btn-sm btn-outline" onclick="applyQuickWindow(0, 0.10)">0–10%</button>
+                    <button class="btn btn-sm btn-outline" onclick="applyQuickWindow(0, 0.15)">0–15%</button>
+                    <button class="btn btn-sm btn-outline" id="btn-zoom-region" onclick="toggleRegionZoom()">Zoom na região</button>
+                  </div>
+                  <div class="btn-group" id="zoom-group" title="Zoom no eixo do tempo">
+                    <button class="active" onclick="setTimeZoom(1)">100%</button>
+                    <button onclick="setTimeZoom(0.4)">40%</button>
+                    <button onclick="setTimeZoom(0.2)">20%</button>
+                  </div>
+                </div>
+
+                <!-- Sliders de precisão -->
+                <div class="range-controls">
+                  <div class="range-item">
+                    <label>
+                      <span>Início t₁</span>
+                      <span id="t1-pct" style="font-family:var(--font-mono);">0,0%</span>
+                    </label>
+                    <div class="range-item-inputs">
+                      <input id="slider-t1" type="range" min="0" max="100" step="0.1" value="0" oninput="onTimeRangeInput('t1', this.value)">
+                      <input id="input-t1" type="number" step="0.1" value="0" oninput="onTimeRangeInput('t1', this.value)">
+                      <span class="conc-unit">s</span>
+                    </div>
+                  </div>
+                  <div class="range-item">
+                    <label>
+                      <span>Fim t₂</span>
+                      <span id="t2-pct" style="font-family:var(--font-mono);">8,0%</span>
+                    </label>
+                    <div class="range-item-inputs">
+                      <input id="slider-t2" type="range" min="0" max="100" step="0.1" value="8" oninput="onTimeRangeInput('t2', this.value)">
+                      <input id="input-t2" type="number" step="0.1" value="8" oninput="onTimeRangeInput('t2', this.value)">
+                      <span class="conc-unit">s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Painel de Resultados OLS + Cubeta + Salvar -->
+              <div class="ols-panel">
+                <div id="linearity-warning" class="alert-box alert-warn hidden" style="margin-bottom:0;"></div>
+
+                <div class="metrics-grid">
+                  <div class="metric-box highlight">
+                    <div class="metric-label">Velocidade Inicial (v₀)</div>
+                    <div id="m-v0" class="metric-value">—</div>
+                    <div id="m-stoich" class="metric-sub">v₀ = |dC/dt|₀ / |ν|</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Inclinação |dC/dt|₀</div>
+                    <div id="m-slope" class="metric-value">—</div>
+                    <div class="metric-sub">mol·L⁻¹·s⁻¹</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Ajuste Linear (R²)</div>
+                    <div id="m-r2" class="metric-value">—</div>
+                    <div id="m-pts" class="metric-sub">0 pontos</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Consumo do Isolado</div>
+                    <div id="m-consumed" class="metric-value">—</div>
+                    <div id="m-tmax" class="metric-sub">t_max = —</div>
+                  </div>
+                </div>
+
+                <div class="cuvette-widget">
+                  <div class="cuvette-glass" title="Cor âmbar proporcional à [Br₂] formada">
+                    <div id="cuvette-liquid" class="cuvette-liquid"></div>
+                  </div>
+                  <div class="cuvette-info">
+                    <strong>Cubeta Espectrofotométrica — Br₂(aq)</strong>
+                    <span id="cuvette-text">[Br₂] final ≈ —</span>
+                  </div>
+                </div>
+
+                <button id="btn-save-point" class="btn btn-success" style="width:100%;" onclick="saveCurrentPoint()">
+                  Salvar ponto ([C]₀, v₀)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2: 4 CURVAS SEPARADAS -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Curvas Individuais de Concentração vs. Tempo</h2>
+                <p class="card-subtitle">Toque ou clique em qualquer curva para analisá-la no gráfico principal.</p>
+              </div>
+              <div class="btn-group" id="scale-mode-group">
+                <button id="scale-zero" class="active" onclick="setMiniScaleMode('zero')">Escala a partir de 0</button>
+                <button id="scale-auto" onclick="setMiniScaleMode('auto')">Zoom automático</button>
+              </div>
+            </div>
+
+            <div class="curves-grid">
+              <div id="mini-card-BrO3" class="mini-card selected-curve" onclick="setInspectedSpecies('BrO3')">
+                <div class="mini-card-head">
+                  <span style="font-size:0.78rem; font-weight:700; display:flex; align-items:center; gap:5px;">
+                    <span class="species-dot" style="background:var(--cobalt-600);"></span> [BrO₃⁻](t)
+                  </span>
+                  <span id="mini-tag-BrO3" class="pill pill-iso">Isolado</span>
+                </div>
+                <div class="canvas-wrap canvas-mini"><canvas id="mini-BrO3"></canvas></div>
+              </div>
+
+              <div id="mini-card-Br" class="mini-card" onclick="setInspectedSpecies('Br')">
+                <div class="mini-card-head">
+                  <span style="font-size:0.78rem; font-weight:700; display:flex; align-items:center; gap:5px;">
+                    <span class="species-dot" style="background:var(--emerald-600);"></span> [Br⁻](t)
+                  </span>
+                  <span id="mini-tag-Br" class="pill pill-ok">Excesso</span>
+                </div>
+                <div class="canvas-wrap canvas-mini"><canvas id="mini-Br"></canvas></div>
+              </div>
+
+              <div id="mini-card-H" class="mini-card" onclick="setInspectedSpecies('H')">
+                <div class="mini-card-head">
+                  <span style="font-size:0.78rem; font-weight:700; display:flex; align-items:center; gap:5px;">
+                    <span class="species-dot" style="background:var(--rose-600);"></span> [H⁺](t)
+                  </span>
+                  <span id="mini-tag-H" class="pill pill-ok">Excesso</span>
+                </div>
+                <div class="canvas-wrap canvas-mini"><canvas id="mini-H"></canvas></div>
+              </div>
+
+              <div id="mini-card-Br2" class="mini-card" onclick="setInspectedSpecies('Br2')">
+                <div class="mini-card-head">
+                  <span style="font-size:0.78rem; font-weight:700; display:flex; align-items:center; gap:5px;">
+                    <span class="species-dot" style="background:var(--amber-700);"></span> [Br₂](t)
+                  </span>
+                  <span class="pill" style="background:var(--amber-50); color:var(--amber-700); border:1px solid #fde68a;">Produto</span>
+                </div>
+                <div class="canvas-wrap canvas-mini"><canvas id="mini-Br2"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3: RESUMO RÁPIDO DE PONTOS SALVOS -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Pontos Salvos</h2>
+              <button class="btn btn-sm btn-outline" onclick="switchView('analysis')">Ir para Análise de Ordem →</button>
+            </div>
+            <div id="quick-saved-container"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABA 2: ANÁLISE DE ORDEM DE REAÇÃO
+         ===================================================================== -->
+    <section id="view-analysis" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Análise de Ordem de Reação</h2>
+            <p class="card-subtitle">Linearização logarítmica e curva direta de velocidade v₀ vs. [R]₀.</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-outline" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn btn-sm btn-danger-outline" onclick="clearSpeciesPoints()">Limpar Espécie</button>
+            <button id="btn-clear-all" class="btn btn-sm btn-danger-outline" onclick="confirmClearAll()">Limpar Tudo</button>
+          </div>
+        </div>
+
+        <div class="subtabs">
+          <button id="subtab-BrO3" class="subtab active" onclick="setAnalysisTab('BrO3')">
+            <span class="species-dot" style="background:var(--cobalt-600);"></span> BrO₃⁻ (<span id="cnt-BrO3">0</span>)
+          </button>
+          <button id="subtab-Br" class="subtab" onclick="setAnalysisTab('Br')">
+            <span class="species-dot" style="background:var(--emerald-600);"></span> Br⁻ (<span id="cnt-Br">0</span>)
+          </button>
+          <button id="subtab-H" class="subtab" onclick="setAnalysisTab('H')">
+            <span class="species-dot" style="background:var(--rose-600);"></span> H⁺ (<span id="cnt-H">0</span>)
+          </button>
+          <button id="subtab-Global" class="subtab" onclick="setAnalysisTab('Global')">
+            Resumo Global & k_exp
+          </button>
+        </div>
+
+        <!-- Painel por Reagente Isolado -->
+        <div id="analysis-species-panel">
+          <div id="excess-warning" class="alert-box alert-warn hidden"></div>
+
+          <div class="metrics-grid" style="margin-bottom:12px;">
+            <div class="metric-box highlight">
+              <div class="metric-label">Ordem Experimental (n)</div>
+              <div id="an-order" class="metric-value">—</div>
+              <div id="an-order-int" class="metric-sub">Ordem inteira: —</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Constante Aparente (k_ap)</div>
+              <div id="an-kobs" class="metric-value">—</div>
+              <div id="an-eq" class="metric-sub">y = n·x + b</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Coeficiente R²</div>
+              <div id="an-r2" class="metric-value">—</div>
+              <div id="an-npts" class="metric-sub">Pontos usados: 0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Base Logarítmica</div>
+              <div style="margin-top:5px;">
+                <div class="btn-group">
+                  <button id="log-ln" class="active" onclick="setLogBase('ln')">ln</button>
+                  <button id="log-log10" onclick="setLogBase('log10')">log₁₀</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OS DOIS GRÁFICOS SEMPRE VISÍVEIS COM EIXOS ROBUSTOS -->
+          <div class="analysis-charts-grid">
+            <div class="card" style="padding:10px 12px;">
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px; color:var(--navy-900);" id="title-log-chart">
+                1. Linearização Logarítmica
+              </div>
+              <div class="canvas-wrap canvas-analysis"><canvas id="chart-log"></canvas></div>
+            </div>
+            <div class="card" style="padding:10px 12px;">
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px; color:var(--navy-900);" id="title-direct-chart">
+                2. Curva Direta de Velocidade
+              </div>
+              <div class="canvas-wrap canvas-analysis"><canvas id="chart-direct"></canvas></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <span class="section-label">Tabela de Experimentos Salvos</span>
+            <div id="analysis-table-container"></div>
+          </div>
+        </div>
+
+        <!-- Painel Global -->
+        <div id="analysis-global-panel" class="hidden">
+          <div class="rate-law-banner">
+            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:#cbd5e1;">Lei de Velocidade Experimental (25,0 °C)</div>
+            <div id="global-eq" class="rate-law-eq">v = k · [BrO₃⁻]^α · [Br⁻]^β · [H⁺]^γ</div>
+            <div id="global-k-summary" style="font-size:0.8rem; color:#cbd5e1;"></div>
+          </div>
+
+          <div class="metrics-grid" style="margin-bottom:12px;">
+            <div class="metric-box">
+              <div class="metric-label">Ordem em BrO₃⁻ (α)</div>
+              <div id="g-ord-BrO3" class="metric-value">—</div>
+              <div id="g-sub-BrO3" class="metric-sub">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Ordem em Br⁻ (β)</div>
+              <div id="g-ord-Br" class="metric-value">—</div>
+              <div id="g-sub-Br" class="metric-sub">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Ordem em H⁺ (γ)</div>
+              <div id="g-ord-H" class="metric-value">—</div>
+              <div id="g-sub-H" class="metric-sub">—</div>
+            </div>
+            <div class="metric-box highlight">
+              <div class="metric-label">Constante Global k_exp</div>
+              <div id="g-kexp" class="metric-value">—</div>
+              <div id="g-kexp-sub" class="metric-sub">L³·mol⁻³·s⁻¹</div>
+            </div>
+          </div>
+
+          <div style="text-align:center;">
+            <button id="btn-toggle-lit" class="btn btn-outline" onclick="toggleLiterature()">
+              Revelar gabarito (25,0 °C)
+            </button>
+          </div>
+
+          <div id="literature-panel" class="alert-box alert-info hidden" style="margin-top:12px;">
+            <strong style="font-size:0.84rem;">Gabarito Cinético — Literatura (25,0 °C)</strong>
+            <div id="literature-content"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTES QUÍMICAS REAIS (25,0 °C) E ESTADO
+       ========================================================================= */
+    const K_TRUE = 8.0; // L³ mol⁻³ s⁻¹ a 25,0 °C
+    const STORAGE_KEY = 'cinetica_bromo_v3_points';
+    const CHANNEL_NAME = 'cinetica_bromo_sync_v3';
+
+    const SPECIES = {
+      BrO3: { key: 'BrO3', label: 'BrO₃⁻', nu: 1, sign: -1, color: '#1d4ed8' },
+      Br:   { key: 'Br',   label: 'Br⁻',   nu: 5, sign: -1, color: '#059669' },
+      H:    { key: 'H',    label: 'H⁺',    nu: 6, sign: -1, color: '#e11d48' },
+      Br2:  { key: 'Br2',  label: 'Br₂',   nu: 3, sign:  1, color: '#b45309' }
+    };
+
+    const DEFAULTS = {
+      BrO3: { BrO3: 0.0020, Br: 0.250, H: 0.250 },
+      Br:   { BrO3: 0.250,  Br: 0.0020, H: 0.250 },
+      H:    { BrO3: 0.300,  Br: 0.300,  H: 0.0030 }
+    };
+
+    // 5 concentrações válidas em progressão (1x a 5x) com excesso >= 50x
+    const PRESETS = {
+      BrO3: [0.0010, 0.0020, 0.0030, 0.0040, 0.0050],
+      Br:   [0.0010, 0.0020, 0.0030, 0.0040, 0.0050],
+      H:    [0.0012, 0.0024, 0.0036, 0.0048, 0.0060]
+    };
+
+    const state = {
+      isolated: 'BrO3',
+      inspected: 'BrO3',
+      conc: { ...DEFAULTS.BrO3 },
+      tmaxMode: 'auto',
+      manualTmax: 100,
+      noise: 0,
+      simData: null,
+      timeZoom: 1,
+      regionZoomActive: false,
+      t1: 0,
+      t2: 1,
+      miniScaleMode: 'zero',
+      currentFit: null,
+      savedPoints: [],
+      analysisTab: 'BrO3',
+      logBase: 'ln',
+      showLiterature: false,
+      clearConfirmPending: false,
+      sidebarCollapsed: false
+    };
+
+    let bc = null;
+    try { bc = new BroadcastChannel(CHANNEL_NAME); } catch (e) {}
+    let popupRef = null;
+
+    /* =========================================================================
+       2. FORMATAÇÃO NUMÉRICA E ESCALA CIENTÍFICA (ESTILO MATPLOTLIB)
+       ========================================================================= */
+    const SUP_MAP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','+':'⁺' };
+    function toSup(s) { return String(s).split('').map(c => SUP_MAP[c] || c).join(''); }
+    function fmtNum(v, d = 3) { return isFinite(v) ? v.toFixed(d).replace('.', ',') : '—'; }
+    function fmtSci(v, sig = 3) {
+      if (!isFinite(v)) return '—';
+      if (v === 0) return '0';
+      const a = Math.abs(v);
+      if (a >= 0.01 && a < 1000) return Number(v.toPrecision(sig)).toString().replace('.', ',');
+      const exp = Math.floor(Math.log10(a));
+      const mant = v / Math.pow(10, exp);
+      return `${mant.toFixed(sig - 1).replace('.', ',')}×10${toSup(exp)}`;
+    }
+
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    /**
+     * Calcula escala "bonita" (1, 2, 2.5, 5 × 10^k) com fator de escala científico
+     * automático (estilo Matplotlib) para evitar sobreposição em telas estreitas.
+     */
+    function computeNiceScale(minVal, maxVal, targetTicks = 5) {
+      if (!isFinite(minVal) || !isFinite(maxVal)) { minVal = 0; maxVal = 1; }
+      if (minVal > maxVal) [minVal, maxVal] = [maxVal, minVal];
+
+      let span = maxVal - minVal;
+      if (span <= 1e-15) {
+        const delta = Math.abs(minVal) > 1e-12 ? Math.abs(minVal) * 0.25 : 1;
+        minVal -= delta;
+        maxVal += delta;
+        span = maxVal - minVal;
+      }
+
+      const rawStep = span / Math.max(2, targetTicks);
+      const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+      const norm = rawStep / mag;
+      let niceNorm = 1;
+      if (norm <= 1.2) niceNorm = 1;
+      else if (norm <= 2.2) niceNorm = 2;
+      else if (norm <= 3.0) niceNorm = 2.5;
+      else if (norm <= 6.0) niceNorm = 5;
+      else niceNorm = 10;
+
+      const step = niceNorm * mag;
+      const niceMin = Math.floor(minVal / step) * step;
+      const niceMax = Math.ceil(maxVal / step) * step;
+
+      const ticks = [];
+      const maxIter = 20;
+      for (let i = 0; i <= maxIter; i++) {
+        const val = niceMin + i * step;
+        if (val > niceMax + step * 0.001) break;
+        ticks.push(Math.abs(val) < step * 1e-9 ? 0 : val);
+      }
+
+      // Extrair fator de escala científico se valores forem < 0.01 ou >= 1000
+      const maxAbs = Math.max(Math.abs(niceMin), Math.abs(niceMax));
+      let scaleExp = 0;
+      if (maxAbs > 0 && (maxAbs < 0.01 || maxAbs >= 1000)) {
+        scaleExp = Math.floor(Math.log10(maxAbs));
+      }
+      const scaleFactor = Math.pow(10, scaleExp);
+      const scaledStep = step / scaleFactor;
+      const dec = scaledStep >= 1 ? 0 : (scaledStep >= 0.1 ? 1 : 2);
+
+      return {
+        min: niceMin,
+        max: niceMax,
+        step,
+        ticks,
+        scaleExp,
+        scaleFactor,
+        scaleLabel: scaleExp !== 0 ? `×10${toSup(scaleExp)}` : '',
+        formatTick: (v) => (v / scaleFactor).toFixed(dec).replace('.', ',')
+      };
+    }
+
+    /* =========================================================================
+       3. MOTOR CINÉTICO RK4 ACOPLADO (k = 8,0 L³·mol⁻³·s⁻¹)
+       ========================================================================= */
+    function rateLaw(bro3, br, h) {
+      if (bro3 <= 0 || br <= 0 || h <= 0) return 0;
+      return K_TRUE * bro3 * br * h * h;
+    }
+
+    function computeAutoTmax(c0, isoKey) {
+      const v0 = rateLaw(c0.BrO3, c0.Br, c0.H);
+      if (v0 <= 0) return 100;
+      const tau0 = c0[isoKey] / (SPECIES[isoKey].nu * v0);
+      const raw = 3.8 * tau0;
+      const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      return Math.max(0.5, Math.min(Math.ceil((raw / mag) * 2) / 2 * mag, 1e6));
+    }
+
+    function gaussianNoise(relStd) {
+      if (relStd <= 0) return 1;
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.max(0, 1 + Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) * relStd);
+    }
+
+    function integrateRK4(c0, tmax, noiseRel) {
+      const N = 400;
+      const SUB = 6;
+      const dt = tmax / N;
+      const h = dt / SUB;
+
+      const t = new Float64Array(N + 1);
+      const BrO3 = new Float64Array(N + 1);
+      const Br = new Float64Array(N + 1);
+      const H = new Float64Array(N + 1);
+      const Br2 = new Float64Array(N + 1);
+
+      let y0 = c0.BrO3, y1 = c0.Br, y2 = c0.H, y3 = 0;
+      t[0] = 0; BrO3[0] = y0; Br[0] = y1; H[0] = y2; Br2[0] = y3;
+
+      for (let i = 1; i <= N; i++) {
+        for (let s = 0; s < SUB; s++) {
+          const v1 = rateLaw(y0, y1, y2);
+          const k1_0 = -v1, k1_1 = -5 * v1, k1_2 = -6 * v1, k1_3 = 3 * v1;
+
+          const v2 = rateLaw(y0 + 0.5*h*k1_0, y1 + 0.5*h*k1_1, y2 + 0.5*h*k1_2);
+          const k2_0 = -v2, k2_1 = -5 * v2, k2_2 = -6 * v2, k2_3 = 3 * v2;
+
+          const v3 = rateLaw(y0 + 0.5*h*k2_0, y1 + 0.5*h*k2_1, y2 + 0.5*h*k2_2);
+          const k3_0 = -v3, k3_1 = -5 * v3, k3_2 = -6 * v3, k3_3 = 3 * v3;
+
+          const v4 = rateLaw(y0 + h*k3_0, y1 + h*k3_1, y2 + h*k3_2);
+          const k4_0 = -v4, k4_1 = -5 * v4, k4_2 = -6 * v4, k4_3 = 3 * v4;
+
+          y0 = Math.max(0, y0 + (h / 6) * (k1_0 + 2*k2_0 + 2*k3_0 + k4_0));
+          y1 = Math.max(0, y1 + (h / 6) * (k1_1 + 2*k2_1 + 2*k3_1 + k4_1));
+          y2 = Math.max(0, y2 + (h / 6) * (k1_2 + 2*k2_2 + 2*k3_2 + k4_2));
+          y3 = Math.max(0, y3 + (h / 6) * (k1_3 + 2*k2_3 + 2*k3_3 + k4_3));
+        }
+        t[i] = i * dt;
+        BrO3[i] = y0 * gaussianNoise(noiseRel);
+        Br[i] = y1 * gaussianNoise(noiseRel);
+        H[i] = y2 * gaussianNoise(noiseRel);
+        Br2[i] = y3 * gaussianNoise(noiseRel);
+      }
+      return { t, BrO3, Br, H, Br2, tmax, conc0: { ...c0 }, isolated: state.isolated };
+    }
+
+    function linearRegression(xs, ys) {
+      const n = xs.length;
+      if (n < 2) return null;
+      let sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (let i = 0; i < n; i++) {
+        sx += xs[i]; sy += ys[i]; sxx += xs[i] * xs[i]; sxy += xs[i] * ys[i];
+      }
+      const xBar = sx / n, yBar = sy / n;
+      const denom = sxx - n * xBar * xBar;
+      if (Math.abs(denom) < 1e-30) return null;
+      const m = (sxy - n * xBar * yBar) / denom;
+      const b = yBar - m * xBar;
+      let ssRes = 0, ssTot = 0;
+      for (let i = 0; i < n; i++) {
+        ssRes += (ys[i] - (m * xs[i] + b)) ** 2;
+        ssTot += (ys[i] - yBar) ** 2;
+      }
+      const r2 = ssTot > 0 ? Math.max(0, 1 - ssRes / ssTot) : 1;
+      const seSlope = n > 2 ? Math.sqrt((ssRes / (n - 2)) / denom) : null;
+      return { m, b, r2, seSlope, n };
+    }
+
+    /* =========================================================================
+       4. CONTROLES, REGRA DE 50× E SÉRIE RÁPIDA
+       ========================================================================= */
+    function toggleSidebar() {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      document.getElementById('sidebar').classList.toggle('collapsed', state.sidebarCollapsed);
+      document.getElementById('sidebar-arrow').textContent = state.sidebarCollapsed ? '▶' : '◀';
+      scheduleRedraw();
+    }
+
+    function onTmaxModeChange() {
+      state.tmaxMode = document.getElementById('tmax-mode').value;
+      document.getElementById('manual-tmax-wrap').classList.toggle('hidden', state.tmaxMode !== 'manual');
+      if (state.tmaxMode === 'manual' && state.simData) {
+        document.getElementById('input-manual-tmax').value = Math.round(state.simData.tmax * 10) / 10;
+      }
+    }
+
+    function renderPresets() {
+      const row = document.getElementById('presets-row');
+      const vals = PRESETS[state.isolated];
+      row.innerHTML = vals.map((v, idx) =>
+        `<button class="preset-chip" onclick="applyPreset(${v})" title="[${SPECIES[state.isolated].label}]₀ = ${fmtNum(v, 4)} M">${idx + 1}×</button>`
+      ).join('');
+    }
+
+    function applyPreset(val) {
+      syncConc(state.isolated, val);
+      if (check50xConstraint()) runSimulation();
+    }
+
+    function check50xConstraint() {
+      const iso = state.isolated;
+      const cIso = state.conc[iso];
+      let valid = true;
+      const viols = [];
+
+      ['BrO3', 'Br', 'H'].forEach(k => {
+        const grp = document.getElementById(`group-${k}`);
+        const badge = document.getElementById(`badge-${k}`);
+        grp.classList.remove('is-isolated', 'iso-br', 'iso-h');
+
+        if (k === iso) {
+          grp.classList.add('is-isolated');
+          if (iso === 'Br') grp.classList.add('iso-br');
+          if (iso === 'H') grp.classList.add('iso-h');
+          badge.className = 'pill pill-iso';
+          badge.textContent = 'Isolado';
+        } else {
+          const ratio = cIso > 0 ? state.conc[k] / cIso : 0;
+          const ok = ratio >= 49.999999 && cIso > 0;
+          if (!ok) {
+            valid = false;
+            viols.push(`Razão [${SPECIES[k].label}]₀/[${SPECIES[iso].label}]₀ = ${fmtNum(ratio, 1)}× < 50×`);
+          }
+          badge.className = ok ? 'pill pill-ok' : 'pill pill-err';
+          badge.textContent = ok ? `${fmtNum(ratio, 1)}× ✓` : `${fmtNum(ratio, 1)}× ✗`;
+        }
+      });
+
+      const alertEl = document.getElementById('constraint-alert');
+      const btnRun = document.getElementById('btn-run');
+      if (!valid) {
+        alertEl.classList.remove('hidden');
+        document.getElementById('constraint-msg').textContent = viols.join(' | ');
+        btnRun.disabled = true;
+      } else {
+        alertEl.classList.add('hidden');
+        btnRun.disabled = false;
+      }
+      return valid;
+    }
+
+    function configureSliderRanges() {
+      ['BrO3', 'Br', 'H'].forEach(k => {
+        const sl = document.getElementById(`slider-${k}`);
+        const inp = document.getElementById(`input-${k}`);
+        if (k === state.isolated) {
+          sl.min = '0.0005'; sl.max = '0.0200'; sl.step = '0.0001'; inp.step = '0.0001';
+        } else {
+          sl.min = '0.05'; sl.max = '1.00'; sl.step = '0.01'; inp.step = '0.005';
+        }
+        sl.value = state.conc[k];
+        inp.value = state.conc[k];
+      });
+    }
+
+    function selectIsolated(key) {
+      state.isolated = key;
+      state.inspected = key;
+      state.conc = { ...DEFAULTS[key] };
+      ['BrO3', 'Br', 'H'].forEach(k => {
+        const b = document.getElementById(`iso-${k.toLowerCase()}`);
+        b.className = 'iso-btn';
+        if (k === key) b.classList.add(`active-${k.toLowerCase()}`);
+      });
+      renderPresets();
+      configureSliderRanges();
+      updateInspectedUI();
+      check50xConstraint();
+      runSimulation();
+    }
+
+    function syncConc(key, rawVal) {
+      const val = parseFloat(rawVal);
+      if (!isFinite(val) || val < 0) return;
+      state.conc[key] = val;
+      document.getElementById(`slider-${key}`).value = val;
+      document.getElementById(`input-${key}`).value = val;
+      check50xConstraint();
+    }
+
+    function fixTo50x() {
+      const iso = state.isolated;
+      const cIso = Math.max(0.0005, state.conc[iso]);
+      const others = ['BrO3', 'Br', 'H'].filter(k => k !== iso);
+      if (cIso * 50 > 1.0) {
+        state.conc[iso] = 0.0040;
+        others.forEach(k => { state.conc[k] = Math.max(state.conc[k], 0.250); });
+      } else {
+        others.forEach(k => {
+          if (state.conc[k] < cIso * 50) state.conc[k] = Math.min(1.0, Math.ceil(cIso * 55 * 1000) / 1000);
+        });
+      }
+      configureSliderRanges();
+      check50xConstraint();
+      showToast('Concentrações ajustadas para ≥ 50×.', 'success');
+    }
+
+    /* =========================================================================
+       5. EXECUÇÃO DA SIMULAÇÃO E REGRESSÃO OLS
+       ========================================================================= */
+    function runSimulation() {
+      if (!check50xConstraint()) {
+        showToast('Corrija a condição de excesso ≥ 50× antes de simular.', 'error');
+        return;
+      }
+      state.noise = parseFloat(document.getElementById('noise-level').value) || 0;
+      let tmax = computeAutoTmax(state.conc, state.isolated);
+      if (state.tmaxMode === 'manual') {
+        const m = parseFloat(document.getElementById('input-manual-tmax').value);
+        if (isFinite(m) && m > 0) tmax = m;
+      }
+
+      state.simData = integrateRK4(state.conc, tmax, state.noise);
+      state.t1 = 0;
+      state.t2 = tmax * 0.08;
+      state.timeZoom = 1;
+      state.regionZoomActive = false;
+      updateZoomButtons();
+      syncTimeRangeControls();
+
+      ['BrO3', 'Br', 'H'].forEach(k => {
+        const tag = document.getElementById(`mini-tag-${k}`);
+        if (k === state.isolated) {
+          tag.className = 'pill pill-iso';
+          tag.textContent = 'Isolado';
+        } else {
+          const r = state.conc[k] / state.conc[state.isolated];
+          tag.className = 'pill pill-ok';
+          tag.textContent = `${fmtNum(r, 0)}×`;
+        }
+      });
+
+      // Cor da cubeta espectrofotométrica (incolor -> amarelo-palha -> âmbar -> castanho)
+      const finalBr2 = state.simData.Br2[state.simData.Br2.length - 1];
+      const intensity = Math.min(1, finalBr2 * 140);
+      const rCol = Math.round(252 - intensity * 98);
+      const gCol = Math.round(240 - intensity * 175);
+      const bCol = Math.round(180 - intensity * 165);
+      const alpha = Math.max(0.08, Math.min(0.92, intensity * 0.95));
+      document.getElementById('cuvette-liquid').style.backgroundColor = `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha.toFixed(2)})`;
+      document.getElementById('cuvette-text').textContent = `[Br₂] final ≈ ${fmtSci(finalBr2, 3)} mol/L`;
+
+      computeInitialRateFit();
+      scheduleRedraw();
+    }
+
+    function updateInspectedUI() {
+      ['BrO3', 'Br', 'H', 'Br2'].forEach(k => {
+        document.getElementById(`insp-${k}`).classList.toggle('active', state.inspected === k);
+        document.getElementById(`mini-card-${k}`).classList.toggle('selected-curve', state.inspected === k);
+      });
+    }
+
+    function setInspectedSpecies(key) {
+      state.inspected = key;
+      updateInspectedUI();
+      computeInitialRateFit();
+      drawMainChart();
+    }
+
+    function applyQuickWindow(f1, f2) {
+      if (!state.simData) return;
+      state.t1 = state.simData.tmax * f1;
+      state.t2 = state.simData.tmax * f2;
+      syncTimeRangeControls();
+      computeInitialRateFit();
+      drawMainChart();
+    }
+
+    function toggleRegionZoom() {
+      state.regionZoomActive = !state.regionZoomActive;
+      document.getElementById('btn-zoom-region').classList.toggle('btn-primary', state.regionZoomActive);
+      document.getElementById('btn-zoom-region').classList.toggle('btn-outline', !state.regionZoomActive);
+      drawMainChart();
+    }
+
+    function setTimeZoom(frac) {
+      state.timeZoom = frac;
+      state.regionZoomActive = false;
+      document.getElementById('btn-zoom-region').classList.remove('btn-primary');
+      document.getElementById('btn-zoom-region').classList.add('btn-outline');
+      updateZoomButtons();
+      drawMainChart();
+    }
+
+    function updateZoomButtons() {
+      const vals = [1, 0.4, 0.2];
+      document.querySelectorAll('#zoom-group button').forEach((b, i) => b.classList.toggle('active', vals[i] === state.timeZoom && !state.regionZoomActive));
+    }
+
+    function setMiniScaleMode(mode) {
+      state.miniScaleMode = mode;
+      document.getElementById('scale-zero').classList.toggle('active', mode === 'zero');
+      document.getElementById('scale-auto').classList.toggle('active', mode === 'auto');
+      drawMiniCharts();
+    }
+
+    function syncTimeRangeControls() {
+      if (!state.simData) return;
+      const tmax = state.simData.tmax;
+      const step = tmax / 400;
+      ['t1', 't2'].forEach(id => {
+        const sl = document.getElementById(`slider-${id}`);
+        const inp = document.getElementById(`input-${id}`);
+        sl.min = 0; sl.max = tmax; sl.step = step; sl.value = state[id];
+        inp.min = 0; inp.max = tmax; inp.step = Number(step.toPrecision(2)); inp.value = Number(state[id].toPrecision(4));
+        document.getElementById(`${id}-pct`).textContent = `${fmtNum((state[id] / tmax) * 100, 1)}%`;
+      });
+    }
+
+    function onTimeRangeInput(which, rawVal) {
+      if (!state.simData) return;
+      const tmax = state.simData.tmax;
+      let val = parseFloat(rawVal);
+      if (!isFinite(val)) return;
+      val = Math.max(0, Math.min(tmax, val));
+      if (which === 't1') state.t1 = Math.max(0, Math.min(val, state.t2 - tmax / 200));
+      else state.t2 = Math.min(tmax, Math.max(val, state.t1 + tmax / 200));
+      syncTimeRangeControls();
+      computeInitialRateFit();
+      drawMainChart();
+    }
+
+    function computeInitialRateFit() {
+      if (!state.simData) return;
+      const sp = state.inspected;
+      const iso = state.simData.isolated;
+      const tArr = state.simData.t;
+      const yArr = state.simData[sp];
+      const isoArr = state.simData[iso];
+
+      const xs = [], ys = [];
+      let idxStart = 0, idxEnd = 0;
+      for (let i = 0; i < tArr.length; i++) {
+        if (tArr[i] >= state.t1 - 1e-12 && tArr[i] <= state.t2 + 1e-12) {
+          if (xs.length === 0) idxStart = i;
+          idxEnd = i;
+          xs.push(tArr[i]);
+          ys.push(yArr[i]);
+        }
+      }
+
+      const fit = linearRegression(xs, ys);
+      state.currentFit = fit;
+      const warnEl = document.getElementById('linearity-warning');
+
+      if (!fit) {
+        document.getElementById('m-v0').textContent = '—';
+        document.getElementById('m-slope').textContent = '—';
+        document.getElementById('m-r2').textContent = '—';
+        document.getElementById('m-consumed').textContent = '—';
+        warnEl.classList.add('hidden');
+        return;
+      }
+
+      const nu = SPECIES[sp].nu;
+      const v0 = Math.abs(fit.m) / nu;
+      const cIso0 = state.simData.conc0[iso];
+      const pctConsumed = cIso0 > 0 ? Math.max(0, ((isoArr[idxStart] - isoArr[idxEnd]) / cIso0) * 100) : 0;
+
+      document.getElementById('m-v0').textContent = `${fmtSci(v0, 3)} M/s`;
+      document.getElementById('m-stoich').textContent = `|ν(${SPECIES[sp].label})| = ${nu}`;
+      document.getElementById('m-slope').textContent = fmtSci(Math.abs(fit.m), 3);
+      document.getElementById('m-r2').textContent = fmtNum(fit.r2, 5);
+      document.getElementById('m-pts').textContent = `${fit.n} pontos`;
+      document.getElementById('m-consumed').textContent = `${fmtNum(pctConsumed, 1)}%`;
+      document.getElementById('m-tmax').textContent = `t_max = ${fmtSci(state.simData.tmax, 3)} s`;
+
+      const warns = [];
+      if (pctConsumed > 12) warns.push(`consumo do isolado na janela é ${fmtNum(pctConsumed, 1)}% (> 12%, curvatura já afeta a linearidade)`);
+      if (fit.r2 < 0.995) warns.push(`R² = ${fmtNum(fit.r2, 4)} (< 0,995)`);
+      if (warns.length > 0) {
+        warnEl.classList.remove('hidden');
+        warnEl.innerHTML = `<strong>Atenção:</strong> ${warns.join('; ')}.`;
+      } else {
+        warnEl.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================================
+       6. MOTOR DE RENDERIZAÇÃO CANVAS HiDPI + EIXOS MATPLOTLIB
+       ========================================================================= */
+    function setupCanvas(canvas) {
+      if (!canvas || !canvas.parentElement) return null;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.floor(rect.width);
+      const h = Math.floor(rect.height);
+      if (w < 20 || h < 20) return null; // Nunca desenha em canvas oculto/largura 0
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.floor(w * dpr);
+      const targetH = Math.floor(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawScientificAxes(ctx, w, h, xScale, yScale, xTitle, yTitle) {
+      const compact = w < 420;
+      const pad = {
+        l: compact ? 48 : 60,
+        r: compact ? 14 : 20,
+        t: yScale.scaleLabel ? (compact ? 22 : 24) : (compact ? 14 : 16),
+        b: compact ? 36 : 42
+      };
+
+      const plotW = Math.max(10, w - pad.l - pad.r);
+      const plotH = Math.max(10, h - pad.t - pad.b);
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const mapX = v => pad.l + ((v - xScale.min) / (xScale.max - xScale.min || 1)) * plotW;
+      const mapY = v => pad.t + plotH - ((v - yScale.min) / (yScale.max - yScale.min || 1)) * plotH;
+      const invX = px => xScale.min + ((px - pad.l) / plotW) * (xScale.max - xScale.min);
+
+      const tickFont = compact ? '10px ui-monospace, SFMono-Regular, Menlo, monospace' : '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      const labelFont = compact ? '600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' : '600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+      // Grade e ticks X
+      ctx.font = tickFont;
+      ctx.textAlign = 'center';
+      xScale.ticks.forEach(val => {
+        const x = mapX(val);
+        if (x < pad.l - 1 || x > pad.l + plotW + 1) return;
+        ctx.strokeStyle = '#e8eef5';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + plotH); ctx.stroke();
+
+        ctx.strokeStyle = '#64748b';
+        ctx.beginPath(); ctx.moveTo(x, pad.t + plotH); ctx.lineTo(x, pad.t + plotH + 4); ctx.stroke();
+
+        ctx.fillStyle = '#475569';
+        ctx.fillText(xScale.formatTick(val), x, pad.t + plotH + (compact ? 14 : 16));
+      });
+
+      // Grade e ticks Y
+      ctx.textAlign = 'right';
+      yScale.ticks.forEach(val => {
+        const y = mapY(val);
+        if (y < pad.t - 1 || y > pad.t + plotH + 1) return;
+        ctx.strokeStyle = '#e8eef5';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + plotW, y); ctx.stroke();
+
+        ctx.strokeStyle = '#64748b';
+        ctx.beginPath(); ctx.moveTo(pad.l - 4, y); ctx.lineTo(pad.l, y); ctx.stroke();
+
+        ctx.fillStyle = '#475569';
+        ctx.fillText(yScale.formatTick(val), pad.l - 6, y + 3.5);
+      });
+
+      // Eixos principais
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t);
+      ctx.lineTo(pad.l, pad.t + plotH);
+      ctx.lineTo(pad.l + plotW, pad.t + plotH);
+      ctx.stroke();
+
+      // Fatores de escala científicos (estilo Matplotlib)
+      ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillStyle = '#1d4ed8';
+      if (yScale.scaleLabel) {
+        ctx.textAlign = 'left';
+        ctx.fillText(yScale.scaleLabel, pad.l + 2, pad.t - 6);
+      }
+
+      const fullXTitle = xScale.scaleLabel ? `${xTitle} (${xScale.scaleLabel})` : xTitle;
+      ctx.font = labelFont;
+      ctx.fillStyle = '#1e293b';
+      ctx.textAlign = 'center';
+      ctx.fillText(fullXTitle, pad.l + plotW / 2, h - 5);
+
+      ctx.save();
+      ctx.translate(compact ? 12 : 14, pad.t + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(yTitle, 0, 0);
+      ctx.restore();
+
+      return { pad, plotW, plotH, mapX, mapY, invX, w, h };
+    }
+
+    let mainChartGeom = null;
+
+    function drawMainChart() {
+      const setup = setupCanvas(document.getElementById('main-chart'));
+      if (!setup || !state.simData) return;
+      const { ctx, w, h } = setup;
+      const sp = state.inspected;
+      const tArr = state.simData.t;
+      const yArr = state.simData[sp];
+
+      let xMin = 0;
+      let xMax = state.simData.tmax * state.timeZoom;
+      if (state.regionZoomActive) {
+        const spanT = Math.max(state.simData.tmax * 0.02, state.t2 - state.t1);
+        xMin = Math.max(0, state.t1 - spanT * 0.25);
+        xMax = Math.min(state.simData.tmax, state.t2 + spanT * 0.35);
+      }
+
+      let yMin = Infinity, yMax = -Infinity;
+      for (let i = 0; i < tArr.length; i++) {
+        if (tArr[i] >= xMin && tArr[i] <= xMax) {
+          if (yArr[i] < yMin) yMin = yArr[i];
+          if (yArr[i] > yMax) yMax = yArr[i];
+        }
+      }
+      if (!isFinite(yMin)) { yMin = 0; yMax = 0.01; }
+      const ySpan = yMax - yMin || (yMax * 0.1) || 1e-4;
+      yMin = Math.max(0, yMin - ySpan * 0.08);
+      yMax = yMax + ySpan * 0.08;
+
+      const xScale = computeNiceScale(xMin, xMax, w < 420 ? 4 : 6);
+      const yScale = computeNiceScale(yMin, yMax, 4);
+      const geom = drawScientificAxes(ctx, w, h, xScale, yScale, 'Tempo (s)', `[${SPECIES[sp].label}] (mol/L)`);
+      mainChartGeom = { ...geom, xScale, yScale };
+
+      // Sombreamento da região [t1, t2]
+      const sx1 = Math.max(geom.pad.l, Math.min(geom.pad.l + geom.plotW, geom.mapX(state.t1)));
+      const sx2 = Math.max(geom.pad.l, Math.min(geom.pad.l + geom.plotW, geom.mapX(state.t2)));
+      if (sx2 > sx1) {
+        ctx.fillStyle = 'rgba(29, 78, 216, 0.12)';
+        ctx.fillRect(sx1, geom.pad.t, sx2 - sx1, geom.plotH);
+        ctx.strokeStyle = 'rgba(29, 78, 216, 0.6)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(sx1, geom.pad.t); ctx.lineTo(sx1, geom.pad.t + geom.plotH);
+        ctx.moveTo(sx2, geom.pad.t); ctx.lineTo(sx2, geom.pad.t + geom.plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.save();
+      ctx.beginPath(); ctx.rect(geom.pad.l, geom.pad.t, geom.plotW, geom.plotH); ctx.clip();
+
+      // Curva da espécie
+      ctx.strokeStyle = SPECIES[sp].color;
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      for (let i = 0; i < tArr.length; i++) {
+        const px = geom.mapX(tArr[i]), py = geom.mapY(yArr[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Reta OLS
+      if (state.currentFit) {
+        const { m, b } = state.currentFit;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(geom.mapX(state.t1), geom.mapY(m * state.t1 + b));
+        ctx.lineTo(geom.mapX(state.t2), geom.mapY(m * state.t2 + b));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+
+    function drawMiniCharts() {
+      if (!state.simData) return;
+      ['BrO3', 'Br', 'H', 'Br2'].forEach(sp => {
+        const setup = setupCanvas(document.getElementById(`mini-${sp}`));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+        const tArr = state.simData.t, yArr = state.simData[sp];
+        let yMin = Infinity, yMax = -Infinity;
+        for (let i = 0; i < yArr.length; i++) {
+          if (yArr[i] < yMin) yMin = yArr[i];
+          if (yArr[i] > yMax) yMax = yArr[i];
+        }
+        if (state.miniScaleMode === 'zero' || sp === 'Br2') {
+          yMin = 0; yMax = yMax > 0 ? yMax * 1.12 : 0.001;
+        } else {
+          const span = yMax - yMin || yMax * 0.05 || 1e-4;
+          yMin = Math.max(0, yMin - span * 0.15); yMax = yMax + span * 0.15;
+        }
+
+        const xScale = computeNiceScale(0, state.simData.tmax, 3);
+        const yScale = computeNiceScale(yMin, yMax, 3);
+        const geom = drawScientificAxes(ctx, w, h, xScale, yScale, 't (s)', `[${SPECIES[sp].label}]`);
+
+        ctx.save();
+        ctx.beginPath(); ctx.rect(geom.pad.l, geom.pad.t, geom.plotW, geom.plotH); ctx.clip();
+        ctx.strokeStyle = SPECIES[sp].color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < tArr.length; i++) {
+          const px = geom.mapX(tArr[i]), py = geom.mapY(yArr[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // Pointer Events (Mouse + Toque unificados com touch-action: none)
+    (function initPointerSelection() {
+      const wrap = document.getElementById('main-chart-wrap');
+      const tip = document.getElementById('main-tooltip');
+      let dragging = false, startT = 0;
+
+      function getCoords(e) {
+        const r = wrap.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      wrap.addEventListener('pointerdown', e => {
+        if (!mainChartGeom || !state.simData) return;
+        const { x } = getCoords(e);
+        if (x < mainChartGeom.pad.l || x > mainChartGeom.w - mainChartGeom.pad.r) return;
+        wrap.setPointerCapture(e.pointerId);
+        dragging = true;
+        startT = Math.max(0, Math.min(state.simData.tmax, mainChartGeom.invX(x)));
+        state.t1 = startT;
+        state.t2 = startT;
+      });
+
+      wrap.addEventListener('pointermove', e => {
+        if (!mainChartGeom || !state.simData) return;
+        const { x, y } = getCoords(e);
+        if (x >= mainChartGeom.pad.l && x <= mainChartGeom.w - mainChartGeom.pad.r && y >= 0 && y <= mainChartGeom.h) {
+          const th = Math.max(0, Math.min(state.simData.tmax, mainChartGeom.invX(x)));
+          const idx = Math.min(state.simData.t.length - 1, Math.round((th / state.simData.tmax) * (state.simData.t.length - 1)));
+          const sp = state.inspected;
+          tip.style.display = 'block';
+          tip.style.left = `${Math.min(mainChartGeom.w - 165, Math.max(6, x + 10))}px`;
+          tip.style.top = `${Math.max(6, y - 32)}px`;
+          tip.textContent = `t=${fmtSci(state.simData.t[idx], 3)}s | [${SPECIES[sp].label}]=${fmtSci(state.simData[sp][idx], 3)}M`;
+        } else {
+          tip.style.display = 'none';
+        }
+        if (!dragging) return;
+        const curT = Math.max(0, Math.min(state.simData.tmax, mainChartGeom.invX(x)));
+        state.t1 = Math.min(startT, curT);
+        state.t2 = Math.max(startT, curT);
+        if (state.t2 - state.t1 < state.simData.tmax / 200) {
+          state.t2 = Math.min(state.simData.tmax, state.t1 + state.simData.tmax / 200);
+        }
+        syncTimeRangeControls();
+        computeInitialRateFit();
+        drawMainChart();
+      });
+
+      wrap.addEventListener('pointerup', () => { dragging = false; });
+      wrap.addEventListener('pointercancel', () => { dragging = false; });
+      wrap.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+    })();
+
+    /* =========================================================================
+       7. PERSISTÊNCIA E SINCRONIZAÇÃO (localStorage + BroadcastChannel + postMessage)
+       ========================================================================= */
+    function loadSavedPoints() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        state.savedPoints = raw ? JSON.parse(raw) : [];
+      } catch (e) { state.savedPoints = []; }
+      updateSavedUI();
+    }
+
+    function persistSavedPoints(broadcast = true) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedPoints)); } catch (e) {}
+      if (broadcast) {
+        if (bc) bc.postMessage({ type: 'SYNC_POINTS', points: state.savedPoints });
+        if (popupRef && !popupRef.closed) {
+          try { popupRef.postMessage({ type: 'SYNC_POINTS', points: state.savedPoints }, '*'); } catch (e) {}
+        }
+        if (window.opener && !window.opener.closed) {
+          try { window.opener.postMessage({ type: 'SYNC_POINTS', points: state.savedPoints }, '*'); } catch (e) {}
+        }
+      }
+      updateSavedUI();
+    }
+
+    if (bc) {
+      bc.onmessage = e => {
+        if (e.data && e.data.type === 'SYNC_POINTS') { state.savedPoints = e.data.points; updateSavedUI(); }
+      };
+    }
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'SYNC_POINTS') { state.savedPoints = e.data.points; updateSavedUI(); }
+    });
+    window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) loadSavedPoints(); });
+
+    function saveCurrentPoint() {
+      if (!state.simData || !state.currentFit) {
+        showToast('Selecione uma região linear válida antes de salvar.', 'warn');
+        return;
+      }
+      const sp = state.inspected;
+      const iso = state.simData.isolated;
+      const v0 = Math.abs(state.currentFit.m) / SPECIES[sp].nu;
+      if (v0 <= 0) { showToast('Velocidade inicial inválida.', 'error'); return; }
+
+      const pt = {
+        id: Date.now() + Math.random().toString(16).slice(2, 6),
+        isolated: iso,
+        measured: sp,
+        conc0: { ...state.simData.conc0 },
+        x0: state.simData.conc0[iso],
+        v0,
+        r2: state.currentFit.r2,
+        t1: state.t1,
+        t2: state.t2,
+        included: true
+      };
+      state.savedPoints.push(pt);
+      persistSavedPoints(true);
+      showToast(`Ponto salvo: [${SPECIES[iso].label}]₀ = ${fmtSci(pt.x0, 3)} M → v₀ = ${fmtSci(pt.v0, 3)} M/s`, 'success');
+    }
+
+    function deletePoint(id) {
+      state.savedPoints = state.savedPoints.filter(p => p.id !== id);
+      persistSavedPoints(true);
+    }
+
+    function togglePointIncluded(id) {
+      const p = state.savedPoints.find(x => x.id === id);
+      if (p) { p.included = !p.included; persistSavedPoints(true); }
+    }
+
+    function clearSpeciesPoints() {
+      if (state.analysisTab === 'Global') return;
+      state.savedPoints = state.savedPoints.filter(p => p.isolated !== state.analysisTab);
+      persistSavedPoints(true);
+      showToast(`Pontos de ${SPECIES[state.analysisTab].label} removidos.`, 'warn');
+    }
+
+    function confirmClearAll() {
+      const btn = document.getElementById('btn-clear-all');
+      if (!state.clearConfirmPending) {
+        state.clearConfirmPending = true;
+        btn.textContent = 'Confirmar?';
+        setTimeout(() => { state.clearConfirmPending = false; btn.textContent = 'Limpar Tudo'; }, 3500);
+        return;
+      }
+      state.clearConfirmPending = false;
+      btn.textContent = 'Limpar Tudo';
+      state.savedPoints = [];
+      persistSavedPoints(true);
+      showToast('Todos os dados foram limpos.', 'warn');
+    }
+
+    /* =========================================================================
+       8. NAVEGAÇÃO, NOVA JANELA E DUPLO REQUESTANIMATIONFRAME
+       ========================================================================= */
+    function scheduleRedraw() {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (document.getElementById('view-sim').classList.contains('active')) {
+            drawMainChart();
+            drawMiniCharts();
+          } else {
+            renderAnalysisView();
+          }
+        });
+      });
+    }
+
+    function switchView(view) {
+      document.getElementById('view-sim').classList.toggle('active', view === 'sim');
+      document.getElementById('view-analysis').classList.toggle('active', view === 'analysis');
+      document.getElementById('nav-sim').classList.toggle('active', view === 'sim');
+      document.getElementById('nav-analysis').classList.toggle('active', view === 'analysis');
+      document.getElementById('btn-toggle-sidebar').classList.toggle('hidden', view !== 'sim');
+      scheduleRedraw();
+    }
+
+    function openAnalysisPopup() {
+      try {
+        const isSandboxed = window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.href === 'about:srcdoc';
+        if (!isSandboxed) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('view', 'analysis');
+          popupRef = window.open(url.toString(), 'CineticaBromoAnalise', 'width=1160,height=780,resizable=yes,scrollbars=yes');
+        } else {
+          popupRef = window.open('', 'CineticaBromoAnalise', 'width=1160,height=780,resizable=yes,scrollbars=yes');
+          if (popupRef) {
+            const htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            popupRef.document.open();
+            popupRef.document.write(htmlDoc);
+            popupRef.document.close();
+            setTimeout(() => {
+              try {
+                popupRef.switchView('analysis');
+                popupRef.postMessage({ type: 'SYNC_POINTS', points: state.savedPoints }, '*');
+              } catch (e) {}
+            }, 350);
+          }
+        }
+        if (!popupRef || popupRef.closed) {
+          switchView('analysis');
+          showToast('Pop-up bloqueado. Abrindo Análise de Ordem nesta aba.', 'warn');
+        } else {
+          setTimeout(() => {
+            try { popupRef.postMessage({ type: 'SYNC_POINTS', points: state.savedPoints }, '*'); } catch (e) {}
+          }, 600);
+          showToast('Janela de Análise aberta e sincronizada!', 'success');
+        }
+      } catch (e) {
+        switchView('analysis');
+      }
+    }
+
+    /* =========================================================================
+       9. ANÁLISE DE ORDEM — GRÁFICOS ROBUSTOS (0, 1 OU 2+ PONTOS)
+       ========================================================================= */
+    function updateSavedUI() {
+      document.getElementById('saved-count-badge').textContent = state.savedPoints.length;
+      ['BrO3', 'Br', 'H'].forEach(k => {
+        document.getElementById(`cnt-${k}`).textContent = state.savedPoints.filter(p => p.isolated === k).length;
+      });
+      renderQuickSavedList();
+      if (document.getElementById('view-analysis').classList.contains('active')) scheduleRedraw();
+    }
+
+    function renderQuickSavedList() {
+      const el = document.getElementById('quick-saved-container');
+      if (state.savedPoints.length === 0) {
+        el.innerHTML = `<div class="empty-state">Nenhum ponto salvo ainda. Ajuste a região linear e clique em <strong>Salvar ponto ([C]₀, v₀)</strong>.</div>`;
+        return;
+      }
+      const rows = state.savedPoints.slice().reverse().map(p => `
+        <tr>
+          <td><strong style="color:${SPECIES[p.isolated].color};">${SPECIES[p.isolated].label}</strong></td>
+          <td class="mono">${fmtSci(p.x0, 3)}</td>
+          <td>${SPECIES[p.measured || p.isolated].label}</td>
+          <td class="mono"><strong>${fmtSci(p.v0, 3)}</strong></td>
+          <td class="mono">${fmtNum(p.r2, 4)}</td>
+          <td class="mono">[${fmtSci(p.t1, 2)}, ${fmtSci(p.t2, 2)}] s</td>
+          <td><button class="btn btn-sm btn-danger-outline" onclick="deletePoint('${p.id}')">Excluir</button></td>
+        </tr>
+      `).join('');
+      el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Isolado</th><th>[X]₀ (M)</th><th>Medido</th><th>v₀ (M/s)</th><th>R²</th><th>Janela</th><th>Ação</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    function setAnalysisTab(tab) {
+      state.analysisTab = tab;
+      ['BrO3', 'Br', 'H', 'Global'].forEach(t => document.getElementById(`subtab-${t}`).classList.toggle('active', t === tab));
+      scheduleRedraw();
+    }
+
+    function setLogBase(base) {
+      state.logBase = base;
+      document.getElementById('log-ln').classList.toggle('active', base === 'ln');
+      document.getElementById('log-log10').classList.toggle('active', base === 'log10');
+      scheduleRedraw();
+    }
+
+    function computeSpeciesOrder(sp) {
+      const pts = state.savedPoints.filter(p => p.isolated === sp && p.included);
+      const others = ['BrO3', 'Br', 'H'].filter(k => k !== sp);
+      let excessConsistent = true;
+      if (pts.length >= 2) {
+        for (const ok of others) {
+          const ref = pts[0].conc0[ok];
+          if (pts.some(p => Math.abs(p.conc0[ok] - ref) / (ref || 1) > 0.01)) excessConsistent = false;
+        }
+      }
+      const uniqueX = new Set(pts.map(p => Number(p.x0.toPrecision(5)))).size;
+      if (pts.length < 2 || uniqueX < 2) {
+        return { pts, fit: null, kObs: null, excessConsistent, uniqueX };
+      }
+      const logFn = state.logBase === 'ln' ? Math.log : Math.log10;
+      const fit = linearRegression(pts.map(p => logFn(p.x0)), pts.map(p => logFn(p.v0)));
+      if (!fit) return { pts, fit: null, kObs: null, excessConsistent, uniqueX };
+      const kObs = state.logBase === 'ln' ? Math.exp(fit.b) : Math.pow(10, fit.b);
+      return { pts, fit, kObs, excessConsistent, uniqueX, excessConc: { [others[0]]: pts[0].conc0[others[0]], [others[1]]: pts[0].conc0[others[1]] } };
+    }
+
+    function renderAnalysisView() {
+      const isGlobal = state.analysisTab === 'Global';
+      document.getElementById('analysis-species-panel').classList.toggle('hidden', isGlobal);
+      document.getElementById('analysis-global-panel').classList.toggle('hidden', !isGlobal);
+      if (isGlobal) { renderGlobalPanel(); return; }
+
+      const sp = state.analysisTab;
+      const allPts = state.savedPoints.filter(p => p.isolated === sp);
+      const res = computeSpeciesOrder(sp);
+      const logLbl = state.logBase === 'ln' ? 'ln' : 'log₁₀';
+
+      const eWarn = document.getElementById('excess-warning');
+      if (!res.excessConsistent) {
+        eWarn.classList.remove('hidden');
+        eWarn.innerHTML = `<strong>Atenção didática:</strong> Os pontos marcados para ${SPECIES[sp].label} têm concentrações diferentes nos reagentes em excesso. Desmarque pontos incompatíveis na tabela para isolar corretamente a ordem.`;
+      } else {
+        eWarn.classList.add('hidden');
+      }
+
+      if (res.fit) {
+        const se = res.fit.seSlope !== null ? ` ± ${fmtNum(res.fit.seSlope, 2)}` : '';
+        document.getElementById('an-order').textContent = `${fmtNum(res.fit.m, 3)}${se}`;
+        document.getElementById('an-order-int').textContent = `Ordem inteira: ${Math.round(res.fit.m)}`;
+        document.getElementById('an-kobs').textContent = fmtSci(res.kObs, 3);
+        document.getElementById('an-eq').textContent = `y = ${fmtNum(res.fit.m, 2)}·x ${res.fit.b >= 0 ? '+' : '−'} ${fmtNum(Math.abs(res.fit.b), 2)}`;
+        document.getElementById('an-r2').textContent = fmtNum(res.fit.r2, 5);
+        document.getElementById('an-npts').textContent = `Pontos usados: ${res.pts.length}`;
+      } else {
+        document.getElementById('an-order').textContent = '—';
+        document.getElementById('an-order-int').textContent = 'Salve ≥ 2 concentrações distintas';
+        document.getElementById('an-kobs').textContent = '—';
+        document.getElementById('an-eq').textContent = 'Aguardando pontos';
+        document.getElementById('an-r2').textContent = '—';
+        document.getElementById('an-npts').textContent = `Pontos usados: ${res.pts.length}`;
+      }
+
+      document.getElementById('title-log-chart').textContent = `1. Linearização Logarítmica — ${logLbl}(v₀) vs. ${logLbl}([${SPECIES[sp].label}]₀)`;
+      document.getElementById('title-direct-chart').textContent = `2. Curva Direta de Velocidade — v₀ vs. [${SPECIES[sp].label}]₀`;
+
+      // Tabela
+      const tCont = document.getElementById('analysis-table-container');
+      if (allPts.length === 0) {
+        tCont.innerHTML = `<div class="empty-state">Nenhum ponto salvo para <strong>${SPECIES[sp].label}</strong>. Use a aba Simulador para coletar dados.</div>`;
+      } else {
+        const rows = allPts.map(p => `
+          <tr>
+            <td><input type="checkbox" ${p.included ? 'checked' : ''} onchange="togglePointIncluded('${p.id}')"></td>
+            <td class="mono"><strong>${fmtSci(p.x0, 3)}</strong></td>
+            <td class="mono">${fmtSci(p.conc0.BrO3, 3)}</td>
+            <td class="mono">${fmtSci(p.conc0.Br, 3)}</td>
+            <td class="mono">${fmtSci(p.conc0.H, 3)}</td>
+            <td class="mono"><strong>${fmtSci(p.v0, 3)}</strong></td>
+            <td class="mono">${fmtNum(p.r2, 4)}</td>
+            <td><button class="btn btn-sm btn-danger-outline" onclick="deletePoint('${p.id}')">Remover</button></td>
+          </tr>
+        `).join('');
+        tCont.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Usar</th><th>[${SPECIES[sp].label}]₀ (M)</th><th>[BrO₃⁻]₀</th><th>[Br⁻]₀</th><th>[H⁺]₀</th><th>v₀ (M/s)</th><th>R²</th><th>Ação</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+
+      drawLogChart(sp, res);
+      drawDirectChart(sp, res);
+    }
+
+    function drawCenterNotice(ctx, geom, text) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.92)';
+      const boxW = Math.min(geom.plotW - 16, 260);
+      const boxH = 38;
+      const bx = geom.pad.l + (geom.plotW - boxW) / 2;
+      const by = geom.pad.t + (geom.plotH - boxH) / 2;
+      ctx.fillRect(bx, by, boxW, boxH);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeRect(bx, by, boxW, boxH);
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, bx + boxW / 2, by + 23);
+      ctx.restore();
+    }
+
+    function drawLogChart(sp, res) {
+      const setup = setupCanvas(document.getElementById('chart-log'));
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const logFn = state.logBase === 'ln' ? Math.log : Math.log10;
+      const logLbl = state.logBase === 'ln' ? 'ln' : 'log₁₀';
+      const xTitle = `${logLbl}([${SPECIES[sp].label}]₀)`;
+      const yTitle = `${logLbl}(v₀)`;
+
+      // Caso 0 pontos: desenha eixos limpos de referência
+      if (res.pts.length === 0) {
+        const geom = drawScientificAxes(ctx, w, h, computeNiceScale(-8, -4, 4), computeNiceScale(-12, -6, 4), xTitle, yTitle);
+        drawCenterNotice(ctx, geom, `Salve ≥ 2 pontos de ${SPECIES[sp].label} no Simulador`);
+        return;
+      }
+
+      const xs = res.pts.map(p => logFn(p.x0));
+      const ys = res.pts.map(p => logFn(p.v0));
+      let xMin = Math.min(...xs), xMax = Math.max(...xs);
+      let yMin = Math.min(...ys), yMax = Math.max(...ys);
+
+      const xSpan = (xMax - xMin) || 1.2;
+      const ySpan = (yMax - yMin) || 1.2;
+      xMin -= xSpan * 0.18; xMax += xSpan * 0.18;
+      yMin -= ySpan * 0.18; yMax += ySpan * 0.18;
+
+      const xScale = computeNiceScale(xMin, xMax, w < 420 ? 4 : 5);
+      const yScale = computeNiceScale(yMin, yMax, 4);
+      const geom = drawScientificAxes(ctx, w, h, xScale, yScale, xTitle, yTitle);
+
+      ctx.save();
+      ctx.beginPath(); ctx.rect(geom.pad.l, geom.pad.t, geom.plotW, geom.plotH); ctx.clip();
+
+      if (res.fit) {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(geom.mapX(xScale.min), geom.mapY(res.fit.m * xScale.min + res.fit.b));
+        ctx.lineTo(geom.mapX(xScale.max), geom.mapY(res.fit.m * xScale.max + res.fit.b));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.fillStyle = SPECIES[sp].color;
+      xs.forEach((x, i) => {
+        ctx.beginPath();
+        ctx.arc(geom.mapX(x), geom.mapY(ys[i]), 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      if (!res.fit) {
+        drawCenterNotice(ctx, geom, 'Salve pelo menos 2 concentrações diferentes');
+      }
+    }
+
+    function drawDirectChart(sp, res) {
+      const setup = setupCanvas(document.getElementById('chart-direct'));
+      if (!setup) return;
+      const { ctx, w, h } = setup;
+      const xTitle = `[${SPECIES[sp].label}]₀ (mol/L)`;
+      const yTitle = 'v₀ (mol·L⁻¹·s⁻¹)';
+
+      if (res.pts.length === 0) {
+        const geom = drawScientificAxes(ctx, w, h, computeNiceScale(0, 0.005, 4), computeNiceScale(0, 1e-4, 4), xTitle, yTitle);
+        drawCenterNotice(ctx, geom, `Salve ≥ 2 pontos de ${SPECIES[sp].label} no Simulador`);
+        return;
+      }
+
+      const xs = res.pts.map(p => p.x0);
+      const ys = res.pts.map(p => p.v0);
+      const maxX = Math.max(...xs) * 1.12;
+      const maxY = Math.max(...ys) * 1.18;
+
+      const xScale = computeNiceScale(0, maxX, w < 420 ? 4 : 5);
+      const yScale = computeNiceScale(0, maxY, 4);
+      const geom = drawScientificAxes(ctx, w, h, xScale, yScale, xTitle, yTitle);
+
+      ctx.save();
+      ctx.beginPath(); ctx.rect(geom.pad.l, geom.pad.t, geom.plotW, geom.plotH); ctx.clip();
+
+      if (res.fit && res.kObs > 0) {
+        ctx.strokeStyle = SPECIES[sp].color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const x = (i / 120) * (maxX * 0.99);
+          const y = res.kObs * Math.pow(x, res.fit.m);
+          const px = geom.mapX(x);
+          const py = geom.mapY(Math.min(yScale.max * 1.05, y));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#0f172a';
+      xs.forEach((x, i) => {
+        ctx.beginPath();
+        ctx.arc(geom.mapX(x), geom.mapY(ys[i]), 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      if (!res.fit) {
+        drawCenterNotice(ctx, geom, 'Salve pelo menos 2 concentrações diferentes');
+      }
+    }
+
+    function renderGlobalPanel() {
+      const map = { BrO3: computeSpeciesOrder('BrO3'), Br: computeSpeciesOrder('Br'), H: computeSpeciesOrder('H') };
+      const ordInt = {};
+      ['BrO3', 'Br', 'H'].forEach(k => {
+        const r = map[k];
+        if (r.fit) {
+          ordInt[k] = Math.round(r.fit.m);
+          document.getElementById(`g-ord-${k}`).textContent = `${fmtNum(r.fit.m, 2)} (≈ ${ordInt[k]})`;
+          document.getElementById(`g-sub-${k}`).textContent = `R² = ${fmtNum(r.fit.r2, 4)} • ${r.pts.length} pts`;
+        } else {
+          ordInt[k] = null;
+          document.getElementById(`g-ord-${k}`).textContent = '—';
+          document.getElementById(`g-sub-${k}`).textContent = 'Salve ≥ 2 pts';
+        }
+      });
+
+      const aS = ordInt.BrO3 !== null ? toSup(ordInt.BrO3) : '^α';
+      const bS = ordInt.Br !== null ? toSup(ordInt.Br) : '^β';
+      const cS = ordInt.H !== null ? toSup(ordInt.H) : '^γ';
+      document.getElementById('global-eq').textContent = `v = k · [BrO₃⁻]${aS} · [Br⁻]${bS} · [H⁺]${cS}`;
+
+      let kMean = null;
+      if (ordInt.BrO3 !== null && ordInt.Br !== null && ordInt.H !== null) {
+        const ks = [];
+        ['BrO3', 'Br', 'H'].forEach(k => {
+          const r = map[k];
+          if (r.fit && r.excessConsistent) {
+            const o = ['BrO3', 'Br', 'H'].filter(x => x !== k);
+            const den = Math.pow(r.excessConc[o[0]], ordInt[o[0]]) * Math.pow(r.excessConc[o[1]], ordInt[o[1]]);
+            if (den > 0) ks.push(r.kObs / den);
+          }
+        });
+        if (ks.length > 0) kMean = ks.reduce((s, v) => s + v, 0) / ks.length;
+      }
+
+      if (kMean !== null) {
+        document.getElementById('g-kexp').textContent = fmtSci(kMean, 3);
+        document.getElementById('g-kexp-sub').textContent = `Ordem global = ${ordInt.BrO3 + ordInt.Br + ordInt.H}`;
+        document.getElementById('global-k-summary').textContent = `Constante experimental média: k_exp = ${fmtSci(kMean, 3)} L³·mol⁻³·s⁻¹`;
+      } else {
+        document.getElementById('g-kexp').textContent = '—';
+        document.getElementById('g-kexp-sub').textContent = 'Determine as 3 ordens';
+        document.getElementById('global-k-summary').textContent = 'Determine as 3 ordens parciais (≥ 2 pontos cada) para calcular k_exp.';
+      }
+
+      if (state.showLiterature) {
+        const err = kMean !== null ? `${fmtNum(Math.abs(kMean - K_TRUE) / K_TRUE * 100, 1)}%` : '—';
+        document.getElementById('literature-content').innerHTML = `
+          <div>• <strong>Lei real (25,0 °C):</strong> <code>v = k · [BrO₃⁻]¹ · [Br⁻]¹ · [H⁺]²</code> (Ordens: α = 1, β = 1, γ = 2; Global = 4)</div>
+          <div>• <strong>Constante real:</strong> <code>k = 8,0 L³·mol⁻³·s⁻¹</code></div>
+          <div>• <strong>Erro relativo em k_exp:</strong> ${err}</div>
+        `;
+      }
+    }
+
+    function toggleLiterature() {
+      state.showLiterature = !state.showLiterature;
+      document.getElementById('literature-panel').classList.toggle('hidden', !state.showLiterature);
+      document.getElementById('btn-toggle-lit').textContent = state.showLiterature
+        ? 'Ocultar gabarito' : 'Revelar gabarito (25,0 °C)';
+      renderGlobalPanel();
+    }
+
+    function exportCSV() {
+      if (state.savedPoints.length === 0) { showToast('Nenhum ponto salvo para exportar.', 'warn'); return; }
+      const hdr = 'Isolado,Medido,[BrO3-]0,[Br-]0,[H+]0,[X]0,v0,R2,t1,t2,Incluido\n';
+      const rows = state.savedPoints.map(p =>
+        `${p.isolated},${p.measured || p.isolated},${p.conc0.BrO3},${p.conc0.Br},${p.conc0.H},${p.x0},${p.v0},${p.r2},${p.t1},${p.t2},${p.included}`
+      ).join('\n');
+      const blob = new Blob([hdr + rows], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cinetica_bromo_25C.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    /* =========================================================================
+       10. RESIZEOBSERVER E INICIALIZAÇÃO
+       ========================================================================= */
+    function initResizeObserver() {
+      if (typeof ResizeObserver === 'undefined') {
+        window.addEventListener('resize', scheduleRedraw);
+        return;
+      }
+      const ro = new ResizeObserver(() => scheduleRedraw());
+      document.querySelectorAll('.canvas-wrap').forEach(el => ro.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedPoints();
+      renderPresets();
+      configureSliderRanges();
+      check50xConstraint();
+      runSimulation();
+      initResizeObserver();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'analysis') {
+        switchView('analysis');
+      }
+    });
+  </script>
+</body>
+</html>
